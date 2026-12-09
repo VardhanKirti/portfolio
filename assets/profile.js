@@ -29,7 +29,7 @@ export const experience = [
     id: "affine-ai",
     role: "AI Intern",
     org: "Affine.ai",
-    date: "Aug 2025 – Present",
+    date: "Aug 2025 – Nov 2025",
     highlights: [
       "Developed a Streamlit document automation system using Azure OpenAI APIs for policy updates, highlighting, and DOCX/PDF synchronization.",
       "Integrated Azure Blob Storage and added dynamic text replacement with fuzzy matching and real-time tracking of document changes.",
