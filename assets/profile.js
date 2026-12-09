@@ -26,6 +26,7 @@ export const experience = [
     link: { label: "GitHub", href: "https://github.com/VardhanKirti/KYC-APP-REACT" },
   },
   {
+    id: "affine-ai",
     role: "AI Intern",
     org: "Affine.ai",
     date: "Aug 2025 – Present",
