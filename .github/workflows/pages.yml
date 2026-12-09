@@ -1,0 +1,38 @@
+name: Deploy portfolio and refresh contributions
+
+on:
+  push:
+    branches: [master]
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare portfolio files
+        run: |
+          mkdir _site
+          cp -r assets index.html *.pdf *.ico *.svg *.png *.jpg .nojekyll _site/
+      - name: Fetch GitHub contribution calendars
+        run: python3 scripts/update_contributions.py VardhanKirti 2022 _site/contributions.json
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

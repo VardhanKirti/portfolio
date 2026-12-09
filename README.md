@@ -16,7 +16,17 @@ Open [the local portfolio](http://127.0.0.1:8766/) or go directly to [Experience
 
 ## Deployment
 
-GitHub Pages publishes the repository root from the `master` branch. Asset links are relative so the site runs both locally and under the `/portfolio/` path.
+The [Pages workflow](.github/workflows/pages.yml) deploys the static site on pushes to `master`, once an hour at minute 17, and when run manually. Asset links are relative so the site runs both locally and under the `/portfolio/` path.
+
+### How the contribution count updates
+
+1. [The calendar script](scripts/update_contributions.py) reads the rolling last year and each calendar year directly from the public GitHub profile calendar. It checks that the daily counts sum to the total displayed by GitHub.
+2. The Pages workflow publishes a fresh `contributions.json` alongside the site. If GitHub cannot provide a valid calendar, that run fails and the last published snapshot stays online.
+3. The Experience section reads the snapshot when it opens and rechecks it every five minutes while the tab is visible. Its **Last synced from GitHub** line shows when the current snapshot was captured.
+
+**Last year** matches the rolling period on the GitHub profile. Select a year such as **2026** to see the January–December total. To refresh immediately, open [the workflow in GitHub Actions](https://github.com/VardhanKirti/portfolio/actions/workflows/pages.yml) and select **Run workflow**. Scheduled Actions can run later than their nominal time, and GitHub can disable them after 60 days of repository inactivity. [GitHub Actions schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
+
+To fetch contribution data for the local preview, run `python scripts/update_contributions.py VardhanKirti 2022 contributions.json` from the repository root.
 
 ## Update content
 
@@ -43,7 +53,7 @@ Edit the schedule and hero images in [assets/daylight.js](assets/daylight.js) an
 - **Navigation.** The fixed header uses native fragment links and CSS smooth scrolling. Experience, Work, Skills, Contact, and Back to top all stay on the same document. Its résumé links to the local PDF.
 - **Hero.** The original image scales from 1.12 to 1 and brightens over 2.8 seconds. Scroll moves the artwork down at 35% of scroll distance and the text up at 12%, fading the text across the first 75% of the hero height. Two Canvas 2D layers draw birds and cursor-responsive particles.
 - **Reveals.** Elements reveal once when they enter the viewport's upper 92%. The Web Animations API staggers each heading character from a blurred, skewed position, grows heading rules from the left, and brings body content up 18 pixels as it fades in. CSS handles hover transitions and the link underline. The animation code checks the system's reduced-motion preference.
-- **Experience.** Choosing a year requests the author's activity from the GitHub Contributions API. The calendar, count animation, and failure state use the original implementation.
+- **Experience.** The GitHub contribution calendar switches between the rolling last year and individual calendar years.
 - **Contact.** A Canvas 2D layer draws stars and meteors. The flag animation moves strips of the original transparent artwork, with pointer interaction on supported viewports.
 - **Assets.** The reference design supplies the fonts, hero art, and prayer-flag art. The Work section shows the Skyescraper Properties dashboard. The favicon and social preview use Kirti Vardhan's branding, and the résumé link serves his supplied PDF.
 
