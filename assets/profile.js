@@ -8,7 +8,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/kirti-vardhan-102a08251/",
   githubUsername: "VardhanKirti",
   githubSinceYear: 2022,
-  resumeUrl: "/KirtiVardhan-Resume.pdf",
+  resumeUrl: "./KirtiVardhan-Resume.pdf",
 };
 
 export const experience = [

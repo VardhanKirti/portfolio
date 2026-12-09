@@ -2,6 +2,8 @@
 
 A personal portfolio for Kirti Vardhan, an AI engineer working on LLM applications, multi-agent systems, and retrieval-augmented generation. It includes professional experience, a GitHub contribution calendar, a featured project, technical skills, credentials, and a downloadable résumé.
 
+[Live portfolio on GitHub Pages](https://vardhankirti.github.io/portfolio/)
+
 ## Run locally
 
 Serve this folder at the root of a static HTTP server. No dependency installation or build step is required.
@@ -11,6 +13,10 @@ python -m http.server 8766 --bind 127.0.0.1
 ```
 
 Open [the local portfolio](http://127.0.0.1:8766/) or go directly to [Experience](http://127.0.0.1:8766/#experience).
+
+## Deployment
+
+GitHub Pages publishes the repository root from the `master` branch. Asset links are relative so the site runs both locally and under the `/portfolio/` path.
 
 ## Update content
 
