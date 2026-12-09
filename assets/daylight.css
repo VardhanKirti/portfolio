@@ -1,0 +1,124 @@
+:root {
+  color-scheme: dark;
+  --daylight-surface: #2b1d28;
+  --daylight-middle: #1e1a35;
+  --daylight-ink: #0b0d18;
+  --daylight-footer: #141b3c;
+  --daylight-accent: #f4b06a;
+  --daylight-haze: #8ca0e6;
+  --daylight-shade: .45;
+  --daylight-mid-shade: 0%;
+}
+
+:root[data-daylight="morning"] {
+  --daylight-surface: #253741;
+  --daylight-middle: #21313c;
+  --daylight-ink: #111d29;
+  --daylight-footer: #223648;
+  --daylight-accent: #b8dbdc;
+  --daylight-haze: #b0cfe7;
+  --daylight-shade: .59;
+  --daylight-mid-shade: 28%;
+}
+
+:root[data-daylight="afternoon"] {
+  --daylight-surface: #263b36;
+  --daylight-middle: #1d322e;
+  --daylight-ink: #111f21;
+  --daylight-footer: #223b3d;
+  --daylight-accent: #bfdab2;
+  --daylight-haze: #b6d8ca;
+  --daylight-shade: .63;
+  --daylight-mid-shade: 36%;
+}
+
+:root[data-daylight="night"] {
+  --daylight-surface: #171e35;
+  --daylight-middle: #111a30;
+  --daylight-ink: #0a1020;
+  --daylight-footer: #172650;
+  --daylight-accent: #b9c9fa;
+  --daylight-haze: #a09ddf;
+  --daylight-shade: .36;
+}
+
+.daylight-shell,
+.daylight-hero {
+  background-color: var(--daylight-ink);
+}
+
+.daylight-hero-shade {
+  background: linear-gradient(
+    180deg,
+    rgb(11 13 24 / var(--daylight-shade)),
+    transparent 30%,
+    color-mix(in srgb, var(--daylight-surface) var(--daylight-mid-shade), transparent) 52%,
+    color-mix(in srgb, var(--daylight-surface) 90%, transparent) 88%,
+    var(--daylight-surface)
+  );
+}
+
+.daylight-main {
+  background: linear-gradient(
+    180deg,
+    var(--daylight-surface),
+    var(--daylight-middle) 40%,
+    var(--daylight-ink)
+  );
+}
+
+:root[data-daylight="evening"] .daylight-main {
+  background: linear-gradient(180deg, #2b1d28, #261b30 18%, #1e1a35 40%, #161935 62%, #10142b 82%, #0b0d18);
+}
+
+.daylight-nav-shade {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--daylight-ink) 75%, transparent),
+    color-mix(in srgb, var(--daylight-ink) 34%, transparent) 45%,
+    transparent
+  );
+}
+
+.daylight-footer {
+  background:
+    radial-gradient(ellipse 70% 50% at 78% 34%, color-mix(in srgb, var(--daylight-haze) 13%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--daylight-ink) 8%, var(--daylight-footer));
+}
+
+.daylight-footer-fade {
+  background: linear-gradient(to bottom, var(--daylight-ink), transparent);
+}
+
+.daylight-line {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--daylight-accent) 65%, transparent), transparent);
+}
+
+.daylight-timeline {
+  background: linear-gradient(
+    var(--daylight-accent),
+    color-mix(in srgb, var(--daylight-accent) 35%, transparent)
+  );
+}
+
+.daylight-shell .icon-link:is(:hover, :focus-visible),
+.daylight-shell .streak-draw:is(:hover, :focus-visible),
+.daylight-shell [data-lit],
+.daylight-shell .group:hover .group-hover\:text-amber {
+  color: var(--daylight-accent);
+}
+
+.daylight-shell .streak-draw::after {
+  background-color: var(--daylight-accent);
+}
+
+@keyframes daylight-appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .daylight-art-in {
+    animation: daylight-appear 850ms ease-in-out both;
+  }
+}

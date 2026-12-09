@@ -24,6 +24,19 @@ GitHub Pages publishes the repository root from the `master` branch. Asset links
 - [index.html](index.html) contains the page title, description, favicon links, and social preview metadata.
 - [KirtiVardhan-Resume.pdf](KirtiVardhan-Resume.pdf) is the file served by the Résumé link.
 
+## Time-of-day themes
+
+The site uses each visitor's local clock. It picks a theme on load and checks again at each minute boundary and when the visitor returns to the tab.
+
+| Theme | Local time | Palette |
+| --- | --- | --- |
+| Morning | 06:00–11:59 | Mist blue and soft peach |
+| Afternoon | 12:00–15:59 | Muted sage and sky blue |
+| Evening | 16:00–17:59 | Amber and plum |
+| Night | 18:00–05:59 | Moonlit indigo and slate |
+
+Edit the schedule and hero images in [assets/daylight.js](assets/daylight.js) and the palettes in [assets/daylight.css](assets/daylight.css). The site loads the current hero image first and decodes the next image before crossfading at a time change. Visitors who prefer reduced motion see an immediate image change.
+
 ## Implementation
 
 - **Stack.** HTML loads the original React and ReactDOM 18.3.1 production JavaScript and compiled Tailwind CSS. The deployment contains the compiled bundle. The original authoring files and source maps were unavailable, so the original choice of JavaScript or TypeScript is unverified.
