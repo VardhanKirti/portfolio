@@ -47,6 +47,41 @@
   background-color: var(--daylight-ink);
 }
 
+.daylight-status {
+  position: absolute;
+  z-index: 1;
+  top: 4.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: .5rem .9rem;
+  border: 1px solid color-mix(in srgb, var(--daylight-accent) 46%, transparent);
+  border-radius: 1rem;
+  background-color: color-mix(in srgb, var(--daylight-ink) 94%, transparent);
+  color: #f1e9da;
+  font-size: .875rem;
+  line-height: 1.45;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.daylight-status strong {
+  color: var(--daylight-accent);
+  font-weight: 600;
+}
+
+.daylight-status time {
+  display: inline-block;
+  padding-inline-start: .45em;
+  color: var(--daylight-accent);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 .daylight-hero-shade {
   background: linear-gradient(
     180deg,

@@ -1,25 +1,61 @@
 const themes = {
   morning: {
     name: "morning",
+    title: "Peachlight Dawn",
     image: "./assets/hero-morning.webp",
     alt: "Painted Himalayan valley at dawn with peach light and low river mist",
   },
   afternoon: {
     name: "afternoon",
+    title: "Sage Valley",
     image: "./assets/hero-afternoon.webp",
     alt: "Painted Himalayan valley beneath a soft blue afternoon sky",
   },
   evening: {
     name: "evening",
+    title: "Amber Horizon",
     image: "./assets/hero-valley-CGsKm5e0.webp",
     alt: "Painted Himalayan valley at sunset",
   },
   night: {
     name: "night",
+    title: "Silver Midnight",
     image: "./assets/hero-night.webp",
     alt: "Painted Himalayan valley with a silver river under moonlight",
   },
 };
+
+const localClock = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  second: "2-digit",
+  hourCycle: "h23",
+});
+
+export function formatLocalTime(date = new Date()) {
+  return localClock.format(date);
+}
+
+export function observeLocalTime(onChange) {
+  let timer;
+
+  function tick() {
+    window.clearTimeout(timer);
+    if (document.hidden) return;
+    const now = new Date();
+    onChange(formatLocalTime(now));
+    timer = window.setTimeout(tick, 1000 - (now.getTime() % 1000));
+  }
+
+  tick();
+  document.addEventListener("visibilitychange", tick);
+  window.addEventListener("focus", tick);
+  return () => {
+    window.clearTimeout(timer);
+    document.removeEventListener("visibilitychange", tick);
+    window.removeEventListener("focus", tick);
+  };
+}
 
 export function daylightAt(date = new Date()) {
   const hour = date.getHours();

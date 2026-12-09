@@ -40,12 +40,14 @@ The site uses each visitor's local clock. It picks a theme on load and checks ag
 
 | Theme | Local time | Palette |
 | --- | --- | --- |
-| Morning | 06:00–11:59 | Mist blue and soft peach |
-| Afternoon | 12:00–15:59 | Muted sage and sky blue |
-| Evening | 16:00–17:59 | Amber and plum |
-| Night | 18:00–05:59 | Moonlit indigo and slate |
+| Peachlight Dawn | 06:00–11:59 | Mist blue and soft peach |
+| Sage Valley | 12:00–15:59 | Muted sage and sky blue |
+| Amber Horizon | 16:00–17:59 | Amber and plum |
+| Silver Midnight | 18:00–05:59 | Moonlit indigo and slate |
 
 Edit the schedule and hero images in [assets/daylight.js](assets/daylight.js) and the palettes in [assets/daylight.css](assets/daylight.css). The site loads the current hero image first and decodes the next image before crossfading at a time change. Visitors who prefer reduced motion see an immediate image change.
+
+The line above the hero displays the active theme and the visitor's local time in 24-hour format, including seconds. It reads the device clock on every tick and resynchronizes immediately when the visitor returns to the tab.
 
 ## Implementation
 
