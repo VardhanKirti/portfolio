@@ -47,4 +47,4 @@ Edit the schedule and hero images in [assets/daylight.js](assets/daylight.js) an
 - **Contact.** A Canvas 2D layer draws stars and meteors. The flag animation moves strips of the original transparent artwork, with pointer interaction on supported viewports.
 - **Assets.** The reference design supplies the fonts, hero art, and prayer-flag art. The Work section shows the Skyescraper Properties dashboard. The favicon and social preview use Kirti Vardhan's branding, and the résumé link serves his supplied PDF.
 
-The original portfolio design and artwork are reused with permission from Harsh Thakkar.
+
