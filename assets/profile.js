@@ -25,6 +25,17 @@ export const experience = [
     summary: "Built an AI e-KYC platform with Streamlit and FastAPI, cutting verification time from six minutes to under one minute per case. A three-engine OCR chain achieved about 90% field accuracy. Added MediaPipe liveness, ID deepfake detection, and ArcFace face-reuse matching at a 0.7 cosine threshold. Built a four-tier risk model, four REST endpoints, a three-table SQLite audit trail, and an admin dashboard.",
     link: { label: "GitHub", href: "https://github.com/VardhanKirti/KYC-APP-REACT" },
   },
+  {
+    role: "AI Intern",
+    org: "Affine.ai",
+    date: "Aug 2025 – Present",
+    highlights: [
+      "Developed a Streamlit document automation system using Azure OpenAI APIs for policy updates, highlighting, and DOCX/PDF synchronization.",
+      "Integrated Azure Blob Storage and added dynamic text replacement with fuzzy matching and real-time tracking of document changes.",
+      "Built a real-time violence detection dashboard in Streamlit using YOLOv8 to detect incidents in live webcam and video streams and OpenAI multimodal vision models to describe them.",
+      "Implemented real-time frame inference, annotations, and report-style incident summaries while optimizing inference latency.",
+    ],
+  },
 ];
 
 export const background = [
