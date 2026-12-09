@@ -4,6 +4,10 @@ A personal portfolio for Kirti Vardhan, an AI engineer working on LLM applicatio
 
 [Live portfolio on GitHub Pages](https://vardhankirti.github.io/portfolio/)
 
+## License and content rights
+
+The [MIT license](LICENSE) covers the original software code. The [content and license scope notice](NOTICE.md) explains the separate terms for portfolio content, media, and third-party work. Crawlers that honor the site's robots directive are asked to keep the page out of search results. People can still visit through the direct URL.
+
 ## Run locally
 
 Serve this folder at the root of a static HTTP server. No dependency installation or build step is required.
