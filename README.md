@@ -32,6 +32,6 @@ GitHub Pages publishes the repository root from the `master` branch. Asset links
 - **Reveals.** Elements reveal once when they enter the viewport's upper 92%. The Web Animations API staggers each heading character from a blurred, skewed position, grows heading rules from the left, and brings body content up 18 pixels as it fades in. CSS handles hover transitions and the link underline. The animation code checks the system's reduced-motion preference.
 - **Experience.** Choosing a year requests the author's activity from the GitHub Contributions API. The calendar, count animation, and failure state use the original implementation.
 - **Contact.** A Canvas 2D layer draws stars and meteors. The flag animation moves strips of the original transparent artwork, with pointer interaction on supported viewports.
-- **Assets.** The reference design supplies the fonts, hero art, and prayer-flag art. The project image slot stays blank. The favicon and social preview use Kirti Vardhan's branding, and the résumé link serves his supplied PDF.
+- **Assets.** The reference design supplies the fonts, hero art, and prayer-flag art. The Work section shows the Skyescraper Properties dashboard. The favicon and social preview use Kirti Vardhan's branding, and the résumé link serves his supplied PDF.
 
 The original portfolio design and artwork are reused with permission from Harsh Thakkar.

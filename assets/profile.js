@@ -74,7 +74,8 @@ export const projects = [
     kind: "Independent multi-agent AI system",
     description: "Built an 11-agent system that routes work to 10 specialists, from capturing leads to booking site visits. Grounded buyer chat in property listings with agentic chunking and ChromaDB, evaluated over 11 two-week sprints against a 98% grounded-answer target. Implemented 13+ schema-validated tools behind authenticated Express.js APIs and a three-level autonomy policy with a human review queue. Added idempotent deduplication across WhatsApp, Meta Ads, and web, with per-run audit trails.",
     tags: ["Multi-Agent Systems", "RAG", "ChromaDB", "Express.js", "Tool Calling", "Human-in-the-Loop"],
-    image: true,
+    image: "./assets/skyescraper-dashboard.png",
+    imageAlt: "Skyescraper Properties business automation dashboard showing activity metrics, business profile, and property catalog",
     live: "https://real-estate-ai-agent-automation.netlify.app/",
   },
 ];
