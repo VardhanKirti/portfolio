@@ -84,8 +84,8 @@ export const projects = [
   {
     name: "Code Atlas",
     kind: "Independent developer tool",
-    description: "Built and shipped a browser-based codebase intelligence tool that turns uploaded project archives into an explorable architecture map, helping engineers understand how files and software components work together. The live dashboard surfaces 42 catalog items, 5 leads, 6 published posts, 3 reels, and 8 FAQ entries in a unified operations view, with a sample commerce flow used to validate the product experience. Implemented a responsive dashboard with guided navigation, analytics views, business-profile data, catalog status, and real-time operational context for a production domain.",
-    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Cloudflare", "ZIP Parsing", "Data Visualization", "Responsive UI"],
+    description: "Engineered a privacy-first browser-based architecture explorer that maps dependencies across 40+ languages with zero source-code egress. Optimized a Web Worker pipeline to analyze a 17 MB codebase in 4.9 s median, render the first screen in 0.34 s, and ship 335 KB. Added guarded Claude explanations, Durable Objects visit analytics with 100% failure-test recovery, strict CSP/security headers, zero known dependency vulnerabilities, and 100+ automated tests gating CI/CD deploys.",
+    tags: ["React", "TypeScript", "Web Workers", "Claude API", "Cloudflare Durable Objects", "Playwright", "CSP", "CI/CD"],
     image: "./assets/code-atlas-dashboard.png",
     imageAlt: "Code Atlas main dashboard showing the software architecture explorer",
     live: "https://code-atlas.in",
