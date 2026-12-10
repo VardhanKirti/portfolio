@@ -1,5 +1,5 @@
-import { daylightAt, observeDaylight, formatLocalTime, observeLocalTime } from "./daylight.js?v=theme-clock";
-import { profile, experience, background, projects, skillGroups } from "./profile.js?v=affine-dates";
+import { daylightAt, observeDaylight, formatLocalTime, observeLocalTime } from "./daylight.js?v=theme-clock-2";
+import { profile, experience, background, projects, skillGroups } from "./profile.js?v=code-atlas-1";
 var kc=Object.defineProperty;var Sc=(e,t,n)=>t in e?kc(e,t,{enumerable:!0,configurable:!0,writable:!0,value:n}):e[t]=n;var ne=(e,t,n)=>Sc(e,typeof t!="symbol"?t+"":t,n);(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const l of document.querySelectorAll('link[rel="modulepreload"]'))r(l);new MutationObserver(l=>{for(const o of l)if(o.type==="childList")for(const i of o.addedNodes)i.tagName==="LINK"&&i.rel==="modulepreload"&&r(i)}).observe(document,{childList:!0,subtree:!0});function n(l){const o={};return l.integrity&&(o.integrity=l.integrity),l.referrerPolicy&&(o.referrerPolicy=l.referrerPolicy),l.crossOrigin==="use-credentials"?o.credentials="include":l.crossOrigin==="anonymous"?o.credentials="omit":o.credentials="same-origin",o}function r(l){if(l.ep)return;l.ep=!0;const o=n(l);fetch(l.href,o)}})();var Zs={exports:{}},Cl={},Is={exports:{}},T={};/**
  * @license React
  * react.production.min.js

@@ -2,14 +2,14 @@ const themes = {
   morning: {
     name: "morning",
     title: "Peachlight Dawn",
-    image: "./assets/hero-morning.webp",
-    alt: "Painted Himalayan valley at dawn with peach light and low river mist",
+    image: "./assets/hero-morning-river.png",
+    alt: "Painterly morning riverbank with soft mist, stones, and distant hills",
   },
   afternoon: {
     name: "afternoon",
     title: "Sage Valley",
-    image: "./assets/hero-afternoon.webp",
-    alt: "Painted Himalayan valley beneath a soft blue afternoon sky",
+    image: "./assets/hero-afternoon-forest.png",
+    alt: "Painterly green forest in filtered afternoon light",
   },
   evening: {
     name: "evening",

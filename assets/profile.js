@@ -82,6 +82,15 @@ export const background = [
 
 export const projects = [
   {
+    name: "Code Atlas",
+    kind: "Independent developer tool",
+    description: "Built and shipped a browser-based codebase intelligence tool that turns uploaded project archives into an explorable architecture map, helping engineers understand how files and software components work together. The live dashboard surfaces 42 catalog items, 5 leads, 6 published posts, 3 reels, and 8 FAQ entries in a unified operations view, with a sample commerce flow used to validate the product experience. Implemented a responsive dashboard with guided navigation, analytics views, business-profile data, catalog status, and real-time operational context for a production domain.",
+    tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "Cloudflare", "ZIP Parsing", "Data Visualization", "Responsive UI"],
+    image: "./assets/code-atlas-dashboard.png",
+    imageAlt: "Code Atlas main dashboard showing the software architecture explorer",
+    live: "https://code-atlas.in",
+  },
+  {
     name: "Real Estate Agent Automation",
     kind: "Independent multi-agent AI system",
     description: "Built an 11-agent system that routes work to 10 specialists, from capturing leads to booking site visits. Grounded buyer chat in property listings with agentic chunking and ChromaDB, evaluated over 11 two-week sprints against a 98% grounded-answer target. Implemented 13+ schema-validated tools behind authenticated Express.js APIs and a three-level autonomy policy with a human review queue. Added idempotent deduplication across WhatsApp, Meta Ads, and web, with per-run audit trails.",
@@ -107,7 +116,7 @@ export const skillGroups = [
   },
   {
     group: "Backend & Cloud",
-    items: ["FastAPI", "Express.js", "Node.js", "REST APIs", "PostgreSQL", "MySQL", "MongoDB", "SQLite", "Docker", "GCP", "Azure", "CI/CD"],
+    items: ["FastAPI", "Express.js", "Node.js", "REST APIs", "React", "TypeScript", "Vite", "Tailwind CSS", "PostgreSQL", "MySQL", "MongoDB", "SQLite", "Docker", "Cloudflare", "GCP", "Azure", "CI/CD"],
   },
   {
     group: "ML & Computer Vision",
