@@ -79,9 +79,11 @@ def fetch_calendar_authenticated(username, token, year=None):
     now = datetime.now(timezone.utc)
     if year is None:
         start = now - timedelta(days=365)
+        end = now
         label = "the last year"
     else:
         start = datetime(year, 1, 1, tzinfo=timezone.utc)
+        end = min(datetime(year + 1, 1, 1, tzinfo=timezone.utc) - timedelta(seconds=1), now)
         label = str(year)
     query = """
     query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -100,7 +102,7 @@ def fetch_calendar_authenticated(username, token, year=None):
     payload = json.dumps({"query": query, "variables": {
         "login": username,
         "from": start.isoformat().replace("+00:00", "Z"),
-        "to": now.isoformat().replace("+00:00", "Z"),
+        "to": end.isoformat().replace("+00:00", "Z"),
     }}).encode("utf-8")
     request = Request(
         "https://api.github.com/graphql",
