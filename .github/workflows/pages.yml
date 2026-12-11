@@ -29,7 +29,12 @@ jobs:
           mkdir _site
           cp -r assets index.html *.pdf *.ico *.svg *.png *.jpg .nojekyll _site/
       - name: Fetch GitHub contribution calendars
-        run: python3 scripts/update_contributions.py VardhanKirti 2022 _site/contributions.json
+        run: |
+          for attempt in 1 2 3; do
+            python3 scripts/update_contributions.py VardhanKirti 2022 _site/contributions.json && break
+            test "$attempt" -eq 3 && exit 1
+            sleep 10
+          done
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

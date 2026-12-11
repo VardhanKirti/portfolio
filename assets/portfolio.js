@@ -83,7 +83,7 @@ function Cp(period) {
       lastAttempt = Date.now();
       request = new AbortController();
       try {
-        const response = await fetch("./contributions.json", {cache:"no-store",signal:request.signal});
+        const response = await fetch(`./contributions.json?v=${Date.now()}`, {cache:"no-store",signal:request.signal});
         if (!response.ok) throw new Error("Contribution calendar unavailable");
         const result = await response.json();
         if (!result.periods?.[LAST_YEAR] || Number.isNaN(Date.parse(result.updatedAt))) throw new Error("Invalid contribution calendar");
