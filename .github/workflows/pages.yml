@@ -29,6 +29,8 @@ jobs:
           mkdir _site
           cp -r assets index.html *.pdf *.ico *.svg *.png *.jpg .nojekyll _site/
       - name: Fetch GitHub contribution calendars
+        env:
+          GITHUB_CONTRIBUTIONS_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN }}
         run: |
           for attempt in 1 2 3; do
             python3 scripts/update_contributions.py VardhanKirti 2022 _site/contributions.json && break

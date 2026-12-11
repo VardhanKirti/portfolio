@@ -1,9 +1,10 @@
 """Build the public contribution calendar snapshot served by GitHub Pages."""
 
 import argparse
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from html.parser import HTMLParser
 import json
+import os
 from pathlib import Path
 import re
 from urllib.parse import urlencode
@@ -73,6 +74,58 @@ def fetch_calendar(username, year=None):
     return parser.snapshot(str(year) if year else "the last year")
 
 
+def fetch_calendar_authenticated(username, token, year=None):
+    """Fetch public + private contributions through GitHub GraphQL."""
+    now = datetime.now(timezone.utc)
+    if year is None:
+        start = now - timedelta(days=365)
+        label = "the last year"
+    else:
+        start = datetime(year, 1, 1, tzinfo=timezone.utc)
+        label = str(year)
+    query = """
+    query($login: String!, $from: DateTime!, $to: DateTime!) {
+      user(login: $login) {
+        contributionsCollection(from: $from, to: $to) {
+          contributionCalendar {
+            totalContributions
+            weeks {
+              contributionDays { date contributionCount contributionLevel }
+            }
+          }
+        }
+      }
+    }
+    """
+    payload = json.dumps({"query": query, "variables": {
+        "login": username,
+        "from": start.isoformat().replace("+00:00", "Z"),
+        "to": now.isoformat().replace("+00:00", "Z"),
+    }}).encode("utf-8")
+    request = Request(
+        "https://api.github.com/graphql",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "User-Agent": "PortfolioCalendar/1.0",
+        },
+    )
+    with urlopen(request, timeout=20) as response:
+        result = json.loads(response.read().decode("utf-8"))
+    if result.get("errors") or not result.get("data", {}).get("user"):
+        raise ValueError("GitHub GraphQL contribution query failed")
+    calendar = result["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    levels = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
+    days = [
+        {"date": item["date"], "count": item["contributionCount"], "level": levels[item["contributionLevel"]]}
+        for week in calendar["weeks"] for item in week["contributionDays"]
+    ]
+    if calendar["totalContributions"] != sum(item["count"] for item in days):
+        raise ValueError(f"GitHub GraphQL totals disagree for {label}")
+    return {"total": calendar["totalContributions"], "days": days}
+
+
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("username")
@@ -82,9 +135,11 @@ def main():
     if not re.fullmatch(r"[A-Za-z0-9-]+", config.username):
         args.error("Expected a GitHub username")
     now = datetime.now(timezone.utc)
-    periods = {"last-year": fetch_calendar(config.username)}
+    token = os.environ.get("GITHUB_CONTRIBUTIONS_TOKEN")
+    fetch = lambda year=None: fetch_calendar_authenticated(config.username, token, year) if token else fetch_calendar(config.username, year)
+    periods = {"last-year": fetch()}
     for year in range(config.first_year, now.year + 1):
-        periods[str(year)] = fetch_calendar(config.username, year)
+        periods[str(year)] = fetch(year)
     for period, snapshot in periods.items():
         print(f"{period}: {snapshot['total']} public contributions")
     config.output.parent.mkdir(parents=True, exist_ok=True)
