@@ -82,6 +82,24 @@ export const background = [
 
 export const projects = [
   {
+    name: "Synapse World",
+    kind: "Independent AI civilization simulator",
+    description: "Built a deterministic, event-driven multi-agent civilization simulator with an interactive 3D world, autonomous citizens, civic economies, and checkpoint branching. Added budget-controlled Claude, Gemini, and Groq reasoning with local fallback, persistent episodic memory, and hybrid pgvector retrieval. An offline 10,000-tick replay produced identical state hashes with zero invariant violations, while a 300-tick benchmark averaged 2.68 ms per tick at 100 citizens. A full isolated regression suite passed 131 tests, including PostgreSQL integration.",
+    tags: ["Python", "FastAPI", "React", "TypeScript", "Three.js", "PostgreSQL", "pgvector", "WebSockets", "Multi-Agent Systems"],
+    image: "./assets/synapse-world-dashboard.png",
+    imageAlt: "Synapse World civilization simulator showing the interactive 3D world and research controls",
+    live: "https://synapse-world.vercel.app/",
+  },
+  {
+    name: "Rule Arena",
+    kind: "Independent AI policy simulation tool",
+    description: "Engineered a browser-based reservation policy simulator with deterministic replay, baseline comparisons, and adversarial demand stress testing. Added optional Claude agents for rule interpretation, counterexample generation, and verified policy repair with human approval. Matched all 30 synthetic regression expectations and reproduced 75 catalog failure runs. A two-booking cap increased court allocation coverage from 4/6 to 6/6 people while filling all 8 slots. The engine processed 500 requests in 5.68 ms median across 11 runs, and all 42 cross-browser test runs passed.",
+    tags: ["React", "TypeScript", "Web Workers", "FastAPI", "LangGraph", "Claude API", "PostgreSQL", "Playwright"],
+    image: "./assets/rule-arena-dashboard.png",
+    imageAlt: "Rule Arena playground showing booking rules, tennis court slots, requests, and simulation outcomes",
+    live: "https://vardhankirti.github.io/rule-arena-demo/",
+  },
+  {
     name: "Code Atlas",
     kind: "Independent developer tool",
     description: "Engineered a privacy-first browser-based architecture explorer that maps dependencies across 40+ languages with zero source-code egress. Optimized a Web Worker pipeline to analyze a 17 MB codebase in 4.9 s median, render the first screen in 0.34 s, and ship 335 KB. Added guarded Claude explanations, Durable Objects visit analytics with 100% failure-test recovery, strict CSP/security headers, zero known dependency vulnerabilities, and 100+ automated tests gating CI/CD deploys.",
