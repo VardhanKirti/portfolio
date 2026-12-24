@@ -1,4 +1,4 @@
-const themes = {
+export const themes = {
   morning: {
     name: "morning",
     title: "Peachlight Dawn",

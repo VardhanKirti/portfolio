@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import time
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -128,24 +129,66 @@ def fetch_calendar_authenticated(username, token, year=None):
     return {"total": calendar["totalContributions"], "days": days}
 
 
+def validate(snapshot):
+    days = snapshot["days"]
+    dates = [date.fromisoformat(day["date"]) for day in days]
+    if not dates or dates != sorted(set(dates)):
+        raise ValueError("Missing, duplicate or unordered calendar dates")
+    if any(type(day["count"]) is not int or day["count"] < 0 or
+           type(day["level"]) is not int or not 0 <= day["level"] <= 4 for day in days):
+        raise ValueError("Invalid calendar day")
+    if snapshot["total"] != sum(day["count"] for day in days):
+        raise ValueError("Contribution totals disagree")
+    return snapshot
+
+
+def restore(username, first_year, now):
+    url = f"https://{username.lower()}.github.io/portfolio/contributions.json"
+    with urlopen(url, timeout=20) as response:
+        data = json.load(response)
+    updated = datetime.fromisoformat(data["updatedAt"].replace("Z", "+00:00"))
+    if updated > now or updated.year < first_year:
+        raise ValueError("Invalid snapshot timestamp")
+    for period in ["last-year", *map(str, range(first_year, updated.year + 1))]:
+        validate(data["periods"][period])
+    print(f"Restored the snapshot from {updated.isoformat()}")
+    return data
+
+
+def refresh(username, first_year, now, token):
+    periods = {}
+    for year in [None, *range(first_year, now.year + 1)]:
+        label = str(year) if year else "last-year"
+        for attempt in range(3):
+            try:
+                data = (fetch_calendar_authenticated(username, token, year)
+                        if token else fetch_calendar(username, year))
+                periods[label] = validate(data)
+                break
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                if attempt == 2:
+                    raise
+                print(f"Retrying {label} after {type(error).__name__}")
+                time.sleep(5 * (attempt + 1))
+        print(f"{label}: {periods[label]['total']} contributions")
+    return {"updatedAt": now.isoformat(), "periods": periods}
+
+
 def main():
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("username")
     args.add_argument("first_year", type=int)
     args.add_argument("output", type=Path)
+    args.add_argument("--restore", action="store_true")
     config = args.parse_args()
     if not re.fullmatch(r"[A-Za-z0-9-]+", config.username):
         args.error("Expected a GitHub username")
     now = datetime.now(timezone.utc)
     token = os.environ.get("GITHUB_CONTRIBUTIONS_TOKEN")
-    fetch = lambda year=None: fetch_calendar_authenticated(config.username, token, year) if token else fetch_calendar(config.username, year)
-    periods = {"last-year": fetch()}
-    for year in range(config.first_year, now.year + 1):
-        periods[str(year)] = fetch(year)
-    for period, snapshot in periods.items():
-        print(f"{period}: {snapshot['total']} public contributions")
+    data = (restore(config.username, config.first_year, now) if config.restore else
+            refresh(config.username, config.first_year, now, token))
     config.output.parent.mkdir(parents=True, exist_ok=True)
-    config.output.write_text(json.dumps({"updatedAt": now.isoformat(), "periods": periods}, separators=(",", ":")) + "\n", encoding="utf-8")
+    config.output.write_text(json.dumps(data, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

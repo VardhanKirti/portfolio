@@ -11,35 +11,91 @@ concurrency:
   group: github-pages
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      publish: ${{ steps.calendar.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+        id: checkout
+        continue-on-error: true
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        if: steps.checkout.outcome == 'failure'
+        with:
+          persist-credentials: false
+
+      - name: Prepare and validate portfolio files
+        run: |
+          mkdir _site
+          cp -r assets index.html *.pdf *.ico *.svg *.png *.jpg .nojekyll _site/
+          for file in _site/assets/*.js; do
+            node --input-type=module --check < "$file"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          site = Path("_site")
+          for source in [site / "index.html", *site.glob("assets/*.js"), *site.glob("assets/*.css")]:
+              text = source.read_text(encoding="utf-8")
+              for path in re.findall(r'(?:src=|href=|from\s+)["\'](\./[^"\'?]+)', text):
+                  if not (source.parent / path).is_file():
+                      raise SystemExit(f"{source}: missing {path}")
+          PY
+
+      - name: Refresh contribution calendars
+        id: calendar
+        env:
+          GITHUB_CONTRIBUTIONS_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN }}
+        run: |
+          if python3 scripts/update_contributions.py VardhanKirti 2022 _site/contributions.json; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            echo "::warning::Calendar unavailable. Keeping the last published site."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Calendar unavailable. Trying the last published snapshot."
+            if ! python3 scripts/update_contributions.py VardhanKirti 2022 _site/contributions.json --restore; then
+              echo "::warning::No valid snapshot available. The site will show its GitHub profile link."
+            fi
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.calendar.outputs.publish == 'true'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
-      contents: read
       pages: write
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.retry.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Prepare portfolio files
-        run: |
-          mkdir _site
-          cp -r assets index.html *.pdf *.ico *.svg *.png *.jpg .nojekyll _site/
-      - name: Fetch GitHub contribution calendars
-        env:
-          GITHUB_CONTRIBUTIONS_TOKEN: ${{ secrets.CONTRIBUTIONS_TOKEN }}
-        run: |
-          for attempt in 1 2 3; do
-            python3 scripts/update_contributions.py VardhanKirti 2022 _site/contributions.json && break
-            test "$attempt" -eq 3 && exit 1
-            sleep 10
-          done
-      - uses: actions/upload-pages-artifact@v4
-        with:
-          path: _site
       - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+        id: deploy
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+        with:
+          timeout: 360000
+      - name: Wait for artifact metadata to propagate
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 25
+      - name: Retry deployment
+        id: retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        with:
+          timeout: 360000

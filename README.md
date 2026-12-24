@@ -20,12 +20,12 @@ Open [the local portfolio](http://127.0.0.1:8766/) or go directly to [Experience
 
 ## Deployment
 
-The [Pages workflow](.github/workflows/pages.yml) deploys the static site on pushes to `master`, once an hour at minute 17, and when run manually. Asset links are relative so the site runs both locally and under the `/portfolio/` path.
+The [Pages workflow](.github/workflows/pages.yml) deploys the static site on pushes to `master`, on a 15-minute schedule, and when run manually. Asset links are relative so the site runs both locally and under the `/portfolio/` path.
 
 ### How the contribution count updates
 
-1. [The calendar script](scripts/update_contributions.py) reads the rolling last year and each calendar year directly from the public GitHub profile calendar. It checks that the daily counts sum to the total displayed by GitHub.
-2. The Pages workflow publishes a fresh `contributions.json` alongside the site. If GitHub cannot provide a valid calendar, that run fails and the last published snapshot stays online.
+1. [The calendar script](scripts/update_contributions.py) reads the rolling last year and each calendar year via GitHub GraphQL when the contribution token is configured, or from the public profile otherwise. It validates dates, daily counts, and totals and retries individual periods.
+2. If a scheduled refresh fails, the workflow warns and keeps the published site. Pushes and manual deployments try to reuse the last valid snapshot with its original timestamp. If neither source is available, the site links to GitHub.
 3. The Experience section reads the snapshot when it opens and rechecks it every five minutes while the tab is visible. Its **Last synced from GitHub** line shows when the current snapshot was captured.
 
 **Last year** matches the rolling period on the GitHub profile. Select a year such as **2026** to see the January–December total. To refresh immediately, open [the workflow in GitHub Actions](https://github.com/VardhanKirti/portfolio/actions/workflows/pages.yml) and select **Run workflow**. Scheduled Actions can run later than their nominal time, and GitHub can disable them after 60 days of repository inactivity. [GitHub Actions schedule documentation](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)
