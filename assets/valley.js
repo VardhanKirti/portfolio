@@ -1,5 +1,5 @@
-import { createNetwork } from "./network.js?v=3";
-import { profile, projects, background } from "./profile.js?v=projects-20261221";
+import { createNetwork } from "./network.js?v=4";
+import { profile, projects, background } from "./profile.js?v=resume-930675db";
 import { themes, formatLocalTime, observeLocalTime } from "./daylight.js?v=theme-clock-2";
 
 const scenes = Object.values(themes);

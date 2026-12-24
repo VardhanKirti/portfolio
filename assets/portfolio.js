@@ -1,6 +1,6 @@
-import {createValley} from "./valley.js?v=3";
+import {createValley} from "./valley.js?v=4";
 import { daylightAt, observeDaylight, formatLocalTime, observeLocalTime } from "./daylight.js?v=theme-clock-2";
-import { profile, experience, background, projects, skillGroups } from "./profile.js?v=projects-20261221";
+import { profile, experience, background, projects, skillGroups } from "./profile.js?v=resume-930675db";
 var kc=Object.defineProperty;var Sc=(e,t,n)=>t in e?kc(e,t,{enumerable:!0,configurable:!0,writable:!0,value:n}):e[t]=n;var ne=(e,t,n)=>Sc(e,typeof t!="symbol"?t+"":t,n);(function(){const t=document.createElement("link").relList;if(t&&t.supports&&t.supports("modulepreload"))return;for(const l of document.querySelectorAll('link[rel="modulepreload"]'))r(l);new MutationObserver(l=>{for(const o of l)if(o.type==="childList")for(const i of o.addedNodes)i.tagName==="LINK"&&i.rel==="modulepreload"&&r(i)}).observe(document,{childList:!0,subtree:!0});function n(l){const o={};return l.integrity&&(o.integrity=l.integrity),l.referrerPolicy&&(o.referrerPolicy=l.referrerPolicy),l.crossOrigin==="use-credentials"?o.credentials="include":l.crossOrigin==="anonymous"?o.credentials="omit":o.credentials="same-origin",o}function r(l){if(l.ep)return;l.ep=!0;const o=n(l);fetch(l.href,o)}})();var Zs={exports:{}},Cl={},Is={exports:{}},T={};/**
  * @license React
  * react.production.min.js
@@ -115,7 +115,6 @@ const Cs=["rgba(243,237,227,0.1)","#6a4a36","#a8673a","#e09447","#ffc672"],Lp=53
   "REST APIs":Af,
   PostgreSQL:"devicon-postgresql-plain",
   MySQL:"devicon-mysql-plain",
-  MongoDB:"devicon-mongodb-plain",
   Docker:"devicon-docker-plain",
   GitHub:"devicon-github-original"
 };

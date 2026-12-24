@@ -8,7 +8,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/kirti-vardhan-102a08251/",
   githubUsername: "VardhanKirti",
   githubSinceYear: 2022,
-  resumeUrl: "./KirtiVardhan-Resume.pdf",
+  resumeUrl: "./KirtiVardhan-Resume.pdf?v=930675db",
 };
 
 export const experience = [
@@ -122,26 +122,26 @@ export const projects = [
 export const skillGroups = [
   {
     group: "LLM & Agentic AI",
-    items: ["Python", "OpenAI API (GPT-4.1)", "LangChain", "LangGraph", "Multi-Agent Systems", "Tool Calling", "Structured Outputs", "MCP", "Prompt Engineering", "Human-in-the-Loop"],
-  },
-  {
-    group: "RAG & Retrieval",
-    items: ["Retrieval-Augmented Generation (RAG)", "Agentic Chunking", "Embeddings", "Vector Search", "ChromaDB", "Hugging Face"],
-  },
-  {
-    group: "LLM Evaluation & Safety",
-    items: ["LLM Evaluation", "LLM Guardrails", "Jailbreak Detection", "PII Redaction", "Prompt Interception (MITM)"],
+    items: ["Python", "GPT-4.1 (OpenAI API)", "Claude API", "LangChain", "LangGraph", "Multi-Agent Systems", "MCP", "Tool Calling", "Structured Outputs", "Human-in-the-Loop"],
   },
   {
     group: "Backend & Cloud",
-    items: ["FastAPI", "Express.js", "Node.js", "REST APIs", "React", "TypeScript", "Vite", "Tailwind CSS", "PostgreSQL", "MySQL", "MongoDB", "SQLite", "Docker", "Cloudflare", "GCP", "Azure", "CI/CD"],
+    items: ["FastAPI", "Docker", "GCP", "CI/CD", "PostgreSQL", "SQLAlchemy", "REST APIs", "Express.js", "Node.js", "MySQL", "Supabase", "Render"],
+  },
+  {
+    group: "RAG & Retrieval",
+    items: ["Retrieval-Augmented Generation (RAG)", "Agentic Chunking", "Embeddings", "Vector Search", "ChromaDB", "pgvector", "Hugging Face"],
+  },
+  {
+    group: "LLM Evaluation & Safety",
+    items: ["LLM Evaluation", "Prompt Versioning", "OTLP Trace Analysis (OpenTelemetry)", "Token Budgeting", "Guardrails", "Jailbreak Detection", "PII Redaction"],
   },
   {
     group: "ML & Computer Vision",
-    items: ["PyTorch", "TensorFlow", "OpenCV", "YOLOv8", "OCR", "Natural Language Processing (NLP)"],
+    items: ["PyTorch", "TensorFlow", "OpenCV", "YOLOv8", "OCR", "NLP"],
   },
   {
     group: "Additional",
-    items: ["Java", "SQL", "Laravel", "Angular", "Streamlit", "Kafka", "n8n", "Jest", "PHPUnit", "GitHub", "Claude Code"],
+    items: ["React", "TypeScript", "Three.js", "Java", "SQL", "Laravel", "Streamlit", "Kafka", "n8n", "GitHub", "Claude Code"],
   },
 ];

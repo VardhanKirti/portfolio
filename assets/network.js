@@ -1,6 +1,6 @@
-import { profile, projects, skillGroups } from "./profile.js?v=projects-20261221";
+import { profile, projects, skillGroups } from "./profile.js?v=resume-930675db";
 
-const palette = ["#ff594c", "#40a0ff", "#ffb157", "#39d677", "#a183ec", "#f6ce42"];
+const palette = ["#ff594c", "#39d677", "#40a0ff", "#ffb157", "#a183ec", "#f6ce42"];
 const center = {name:profile.initials, color:"#f6efdf", kind:"center"};
 const nodes = [center];
 const edges = [];
